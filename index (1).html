@@ -1,0 +1,410 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ClearRecord | Data Redundancy Checker</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f5fa;
+    color: #172033;
+    min-height: 100vh;
+}
+
+header {
+    background: #172033;
+    color: white;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+header span {
+    color: #b9c3d5;
+    font-size: 13px;
+}
+
+.container {
+    max-width: 1050px;
+    margin: 65px auto;
+    padding: 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 45px;
+    align-items: center;
+}
+
+.intro h1 {
+    font-size: 42px;
+    line-height: 1.2;
+    margin: 15px 0;
+}
+
+.intro p {
+    color: #687386;
+    line-height: 1.7;
+}
+
+.features {
+    margin-top: 25px;
+    line-height: 2.4;
+    color: #46536a;
+}
+
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.08);
+}
+
+.card h2 {
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #778196;
+    margin-bottom: 25px;
+    font-size: 14px;
+}
+
+.field {
+    margin-bottom: 18px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #dce1ea;
+    border-radius: 9px;
+    font-size: 15px;
+}
+
+input:focus {
+    outline: 2px solid #7257e8;
+    border-color: #7257e8;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    background: #7257e8;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #5b42cb;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+#result {
+    display: none;
+    margin-top: 20px;
+    padding: 16px;
+    border-radius: 10px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+#result.show {
+    display: block;
+}
+
+.unique {
+    background: #e6f8ed;
+    color: #16794b;
+}
+
+.duplicate {
+    background: #fff0f1;
+    color: #b42335;
+}
+
+.false-positive {
+    background: #fff5df;
+    color: #80520b;
+}
+
+.error {
+    background: #fff0f1;
+    color: #b42335;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #8992a2;
+    font-size: 13px;
+}
+
+@media(max-width: 750px) {
+    .container {
+        grid-template-columns: 1fr;
+        margin: 25px auto;
+    }
+
+    .intro h1 {
+        font-size: 32px;
+    }
+
+    header span {
+        display: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">ClearRecord</div>
+    <span>AWS-Powered Data Validation System</span>
+</header>
+
+<div class="container">
+
+    <section class="intro">
+        <p style="color:#7257e8;font-weight:bold;">
+            SMART DATA VALIDATION
+        </p>
+
+        <h1>Keep Your Records Clean and Unique.</h1>
+
+        <p>
+            ClearRecord checks submitted records using
+            an AWS cloud-based validation system.
+            Detect duplicate records and identify
+            differences in existing data.
+        </p>
+
+        <div class="features">
+            <p>✓ Simple record submission</p>
+            <p>✓ Duplicate ID detection</p>
+            <p>✓ AWS Lambda processing</p>
+            <p>✓ Amazon DynamoDB storage</p>
+            <p>✓ Real-time API integration</p>
+        </div>
+    </section>
+
+    <section class="card">
+
+        <h2>Check a Record</h2>
+        <p class="subtitle">
+            Enter your details to validate a record.
+        </p>
+
+        <form id="recordForm">
+
+            <div class="field">
+                <label for="dataId">Data ID</label>
+                <input
+                    id="dataId"
+                    type="text"
+                    placeholder="Example: 1005"
+                    required
+                >
+            </div>
+
+            <div class="field">
+                <label for="name">Name</label>
+                <input
+                    id="name"
+                    type="text"
+                    placeholder="Enter your name"
+                    required
+                >
+            </div>
+
+            <div class="field">
+                <label for="email">Email Address</label>
+                <input
+                    id="email"
+                    type="email"
+                    placeholder="name@example.com"
+                    required
+                >
+            </div>
+
+            <div class="field">
+                <label for="city">City</label>
+                <input
+                    id="city"
+                    type="text"
+                    placeholder="Enter your city"
+                    required
+                >
+            </div>
+
+            <button id="submitButton" type="submit">
+                Check and Submit Record
+            </button>
+
+        </form>
+
+        <div id="result" role="status" aria-live="polite"></div>
+
+    </section>
+
+</div>
+
+<footer>
+    ClearRecord | Data Redundancy Removal System | AWS Cloud Project
+</footer>
+
+<script>
+
+// AWS API Gateway endpoint
+const API_URL =
+"https://h0yi146tfa.execute-api.ap-south-2.amazonaws.com/prod/data";
+
+const form = document.getElementById("recordForm");
+const button = document.getElementById("submitButton");
+const resultBox = document.getElementById("result");
+
+function showResult(type, title, message) {
+    resultBox.className = "show " + type;
+
+    const heading = document.createElement("strong");
+    heading.textContent = title;
+
+    const detail = document.createElement("p");
+    detail.textContent = message;
+
+    resultBox.replaceChildren(heading, detail);
+}
+
+form.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const payload = {
+        dataId: document.getElementById("dataId").value.trim(),
+        name: document.getElementById("name").value.trim(),
+        email: document.getElementById("email").value.trim(),
+        city: document.getElementById("city").value.trim()
+    };
+
+    button.disabled = true;
+    button.textContent = "Checking record...";
+
+    resultBox.className = "";
+
+    try {
+
+        const response = await fetch(API_URL, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(payload)
+        });
+
+        const raw = await response.text();
+
+        let data;
+
+        try {
+            data = JSON.parse(raw);
+        } catch {
+            throw new Error("Invalid response received from API.");
+        }
+
+        // Handle Lambda proxy response
+        let details = data;
+
+        if (typeof data.body === "string") {
+            try {
+                details = JSON.parse(data.body);
+            } catch {
+                details = { message: data.body };
+            }
+        } else if (data.body && typeof data.body === "object") {
+            details = data.body;
+        }
+
+        if (details.status === "UNIQUE") {
+
+            showResult(
+                "unique",
+                "✓ Unique Record",
+                details.message || "Record saved successfully."
+            );
+
+        } else if (details.status === "DUPLICATE") {
+
+            showResult(
+                "duplicate",
+                "Duplicate Record Detected",
+                details.message || "This record already exists."
+            );
+
+        } else if (details.status === "FALSE_POSITIVE") {
+
+            showResult(
+                "false-positive",
+                "⚠ False Positive",
+                details.message || "The submitted details differ from the existing record."
+            );
+
+        } else {
+
+            showResult(
+                "error",
+                "Request Error",
+                details.message || "HTTP status: " + response.status
+            );
+
+        }
+
+    } catch (error) {
+
+        showResult(
+            "error",
+            "Connection Error",
+            error.message + " Check API Gateway CORS and Lambda."
+        );
+
+    } finally {
+
+        button.disabled = false;
+        button.textContent = "Check and Submit Record";
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
